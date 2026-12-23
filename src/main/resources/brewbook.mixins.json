@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "brewbook.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": ["ContainerAccessor", "ShiftMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

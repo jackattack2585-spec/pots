@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "brewbook",
+  "version": "${version}",
+  "name": "Brew Book",
+  "description": "Recipe books for the brewing stand, smithing table, anvil, stonecutter, loom and cartography table.",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "brewbook.BrewBookServer"
+    ],
+    "client": [
+      "brewbook.BrewBookClient"
+    ]
+  },
+  "mixins": [
+    "brewbook.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.4.1",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
