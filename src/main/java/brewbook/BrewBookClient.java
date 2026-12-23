@@ -53,7 +53,7 @@ public final class BrewBookClient implements ClientModInitializer {
             var widgets = Screens.getWidgets(screen);
             // Some screens re-run this without clearing their widgets, which would leave a second button.
             if (screen == lastScreen) widgets.removeAll(added);
-            // The stonecutter does not always move over for the book, so move it and its widgets here.
+            // A screen does not always move over for the book, so move it and its widgets here.
             ContainerAccessor container = (ContainerAccessor) screen;
             int left = Layout.left(Layout.windowWidth(), screen.height);
             int dx = left - container.brewbook$getLeftPos();
@@ -61,6 +61,8 @@ public final class BrewBookClient implements ClientModInitializer {
                 container.brewbook$setLeftPos(left);
                 for (AbstractWidget widget : widgets) widget.setX(widget.getX() + dx);
             }
+            // Items are drawn by slot widgets, which keep their old spots until rebuilt.
+            container.brewbook$updateSlotWidgets();
             panel.attach(toggle);
             widgets.add(book);
             widgets.add(search);
